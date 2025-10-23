@@ -1,0 +1,914 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
+
+:root{
+    --bg-color-kalendar-header: rgb(2, 12, 122);
+}
+
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+.navigacija-container{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-inline: 5rem;
+}
+
+.kalendar-container{
+    /* width: 100%; */
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    flex-direction: row-reverse;
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+h1, h2, h3, h4{
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+p, label, span, .aktivnost-radni-sati{
+    font-family: "DM Sans", sans-serif;
+
+}
+
+.flex{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+}
+
+.flex > p {
+    margin-left: 1rem;
+}
+
+.ulogaid-provjera{
+    display: none;
+}
+
+.navigacija-poruke-container{
+    position: relative;
+    z-index: 20;
+}
+
+.navigacija-linkovi-sakri{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+}
+.navigacija-linkovi-sakri:first-child{
+    margin-right: 1rem;
+}
+
+.zvono-obavijesti-navigacija{
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.dodaj-zvono-crveno{
+    position: relative;
+}
+.dodaj-zvono-crveno::after{
+    content: "";
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    width: 10px;
+    height: 10px;
+    background-color: red;
+    border-radius: 100rem;
+    z-index: 10;
+}
+
+.dodaj-nova-obavijest{
+    position: relative;
+}
+.dodaj-nova-obavijest::after{
+    content: "";
+    position: absolute;
+    top: 4px;
+    right: -2px;
+    width: 10px;
+    height: 10px;
+    background-color: red;
+    border-radius: 100rem;
+    z-index: 11;
+}
+
+.poruka-datum-vrijeme{
+    text-align: right;
+    font-size: .75rem;
+    opacity: .7;
+}
+
+.navigacija-obavijesti{
+    position: absolute;
+    /* top: 2.5rem; */
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: white;
+    border: 2px solid grey;
+    width: 40ch;
+    height: 300px;
+    overflow-y: scroll;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-direction: column;
+    gap: 1rem;
+    opacity: 0;
+    pointer-events: none;
+    /* z-index: 101; */
+}
+.navigacija-obavijesti > *{
+    padding: .5rem .75rem;
+    /* border-block: 1px solid grey; */
+    max-width: 35ch;
+}
+.navigacija-obavijesti-spusti{
+    animation: spusti-obavijesti 200ms ease forwards;
+}
+
+@keyframes spusti-obavijesti {
+    to{
+        top: 2.5rem;
+        opacity: 1;
+        pointer-events: all;
+    }
+}
+
+.kalendar{
+    --kalendat-width: 70vw;
+    
+    min-width: var(--kalendat-width);
+    position: relative;
+    background-color: white;
+    /* z-index: 100; */
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 13px 27px -5px, rgba(0, 0, 0, 0.3) 0px 8px 16px -8px;
+}
+.kalendar > *{
+    margin-inline: 1rem;
+}
+
+.kalendar::after{
+    content: '';
+    width: 110%;
+    height: 3em;
+    border-radius: 10%;
+    position: absolute;
+    z-index: -5;
+    bottom: -3em;
+    left: -5%;
+    box-shadow: 0 -1em 1em -1em rgba(0, 0, 0, 0.6), 0 0 4em -1em rgba(0, 0, 0, 0.2);
+}
+.kalendar::before{
+    content: '';
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    z-index: -4;
+    bottom: 0;
+    left: 0;
+    background-color: white;
+}
+
+.opce-informacije-container{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--bg-color-kalendar-header);
+    color: white;
+    margin-inline: 0;
+    padding-inline: 1rem;
+}
+.btn-mjenjanje-mjeseca{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 2rem;
+}
+.btn-mjenjanje-mjeseca > *{
+    cursor: pointer;
+}
+
+.opce-informacije-datum{
+    font-size: 3rem;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+.dani{
+    /* display: grid; */
+    width: inherit;
+    height: auto;
+    background-color: white;
+    /* aspect-ratio: 16/9; */
+    /* grid-template-columns: repeat(7, 1fr); */
+    /* grid-template-rows: 50px auto auto auto auto; */
+    /* gap: 1rem; */
+    /* margin-top: 1rem; */
+}
+
+.dani p{
+    font-size: 1.25rem;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+
+.dani-container-tjedana{
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    min-width: calc(var(--kalendat-width)/7 - 8rem/7);
+    height: 75px;
+    gap: 1rem;
+    position: relative;
+    cursor: pointer;
+    background-color: white;
+}
+
+.dani-container-tjedana:nth-of-type(1){
+    pointer-events: none;
+    cursor:auto;
+    background-color: var(--bg-color-kalendar-header);
+    color: white;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    position: relative;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+    /* box-shadow: 0 10px 50px -2px rgba(0, 0, 0, 0.5); */
+}
+.dani-container-tjedana:nth-of-type(1)::before,
+.dani-container-tjedana:nth-of-type(1)::after{
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 1rem;
+    height: 100%;
+    background-color: var(--bg-color-kalendar-header);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+}
+
+.dani-container-tjedana:nth-of-type(1)::before{
+    left: -1rem;
+}
+.dani-container-tjedana:nth-of-type(1)::after{
+    right: -1rem;
+}
+
+
+.dani-container-tjedana-nazivi{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dani-container-tjedana span{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tjedan-dana-overflow {
+    overflow: hidden;
+}
+.tjedan-dana-overflow span{
+    color:  var(--bg-color-kalendar-header);
+}
+
+.dani-container-tjedana:not(:nth-of-type(1))::after{
+/* .dani-container-tjedana:nth-of-type(2)::after{ */
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 0rem;
+    /* height: 0rem; */
+    aspect-ratio: 1/1;
+    border-radius: 100rem;
+    background-color: var(--bg-color-kalendar-header);
+    opacity: .2;
+    z-index: 5;
+    transition: width 500ms ease;
+}
+
+.dani-container-tjedana:hover::after{
+    width: 110%;
+    /* transition: all 500ms ease forwards; */
+    /* height: 0rem; */
+}
+
+.tjedan-raspored{
+    position: fixed;
+    top: 50%;
+    left: 100%;
+    opacity: 0;
+    height: 95vh;
+    width: 85vw;
+    transform: translate(-50%, -50%);
+    /* background-color: var(--bg-color-kalendar-header);
+    color: white; */
+    background-color: 	hsl(0, 0%, 90%);
+    border-radius: 1rem;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    flex-direction: column;
+    pointer-events: none;
+    overflow-y: scroll;
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 13px 27px -5px, rgba(0, 0, 0, 0.3) 0px 8px 16px -8px;
+    z-index: 100;
+}
+
+.tjedan-raspored-animacija{
+    animation: tjedanRasporedAnimacija 500ms ease-in-out forwards;
+    pointer-events: all;
+}
+@keyframes tjedanRasporedAnimacija {
+    to{
+        left: 50%;
+        opacity: 1;
+    }
+}
+
+.informacije-zakazana-narudzba-container{
+    position: fixed;
+    top: -50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 1rem;
+    background-color: hsl(0, 0%, 90%);
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 13px 27px -5px, rgba(0, 0, 0, 0.3) 0px 8px 16px -8px;
+    opacity: 0;
+    z-index: 101;
+}
+.informacije-zakazana-narudzba{
+    padding-inline: 4rem;
+    padding-bottom: 2rem;
+}
+
+.zakazana-narudzba-aktivno{
+    animation: zakazanaNarudzba 500ms ease-in-out forwards;
+}
+@keyframes zakazanaNarudzba {
+    to{
+        top: 50%;
+        opacity: 1;
+    }
+}
+
+
+.datum-odabrani-tjedan{
+    font-size: 1rem;
+    opacity: .8;
+    /* text-align: center; */
+    /* border-right: 1px solid grey; */
+}
+
+.izlaz-iz-prozora{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.izlaz-iz-prozora > h1{
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    margin-right: 1.2rem;
+    margin-top: 1rem;
+    cursor: pointer;
+}
+
+.posluzitelj-container{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-left: 1.2rem;
+}
+
+.izlaz-iz-prozora-narudzba{
+    width: 100%;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+}
+.izlaz-iz-prozora-narudzba > h1{
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    margin-right: 1.2rem;
+    margin-top: 1rem;
+    cursor: pointer;
+}
+
+.dani-odabrani-tjedan-container{
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+}
+
+.dani-odabrani-tjedan{
+    --broj-supaca: 8;
+    display: grid;
+    grid-template-columns: repeat(var(--broj-supaca), 1fr);
+    min-width: calc(var(--kalendat-width)/7 - 8rem/7);
+    /* gap: 1rem; */
+    font-size: 1.25rem;
+}
+
+.dani-odabrani-tjedan > p{
+    border-bottom: 1px solid grey;
+    padding-left: 10px;
+}
+
+.dani-odabrani-tjedan > div{
+    border: 1px solid grey;
+}
+
+.neradniDan{
+    opacity: .2;
+}
+
+.aktivnost{
+    cursor: pointer;
+    background-color: transparent;
+    transition: all 200ms ease-in-out;
+}
+.aktivnost-anonimno{
+    pointer-events: none !important;
+    cursor: default !important;
+}
+
+.kraj-radnih-sati-onemoguci{
+    pointer-events: none !important;
+    /* background-color: darkblue; */
+    border: none !important;
+}
+
+.cekanje{
+    background-color: rgb(228, 93, 93);
+    border-color: rgb(228, 93, 93);
+    border: 0 !important;
+    /* pointer-events: none !important; */
+    /* border: 3px solid red !important; */
+}
+.cekanje-dijete{
+    /* background-color: yellow;
+    border-color: yellow; */
+    /* opacity: 1 !important; */
+    /* opacity: .3 !important; */
+    pointer-events: all !important;
+    flex-grow: 1;
+    /* width: 100%; */
+    height: 100%;
+    /* border-top-color: rgb(0, 77, 153) !important;
+    border-top-width: 5px; */
+}
+.cekanje-dodaj-border-top{
+    border-top-color: hsl(210, 87%, 93%) !important;
+    border-style: solid !important;
+    border-width: 0 !important;
+    border-top-width: 5px !important;
+}
+
+.zakazano{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.zakazano-dijete{
+    /* background-color: yellow;
+    border-color: yellow; */
+    /* opacity: 1 !important; */
+    pointer-events: all !important;
+    flex-grow: 1;
+    /* width: 100%; */
+    height: 100%;
+    /* border-top-color: rgb(0, 77, 153) !important;
+    border-top-width: 5px; */
+}
+.zakazno-sakrij{
+    display: none;
+}
+.zakazano-sakij-roditelj{
+    background-color: transparent !important;
+    border: 1px solid rgba(128, 128, 128, .2) !important;
+    /* opacity: .2 !important; */
+}
+.zakazano-dodaj-border-top{
+    border-top-color: rgb(0, 77, 153) !important;
+    border-style: solid !important;
+    border-top-width: 5px !important;
+}
+
+.zakazano-korisnik{
+    border-top: 5px solid yellow;
+}
+
+.div-zakazano-bg-color{
+    --bg-color-zakano: red;
+    background: var(--bg-color-zakano) !important;
+}
+
+.aktivnost-oznacena{
+    background-color: red;
+    /* pointer-events: none; */
+    border: 1px solid red;
+}
+.aktivnost-onemogucena{
+    pointer-events: none;
+    opacity: .2;
+}
+.aktivnost-onemogucena-inic{
+    pointer-events: none;
+    opacity: .2;
+    background-color: transparent;
+}
+
+.vrijeme-pauze-onemoguci{
+    pointer-events: none;
+    opacity: .2;
+    background-color: transparent;
+}
+
+.aktivnost-odabrana{
+    background-color: red !important;
+    border-color: red !important;
+    opacity: 1 !important;
+}
+
+.forma-korisnika{
+    pointer-events: none;
+    opacity: .2;
+}
+.forma-korisnika-omoguci{
+    pointer-events: all;
+    opacity: 1;
+}
+
+.popis-usluga-container{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.pogreska-unos{
+    max-width: 25ch;
+}
+
+.informacije-termin-container{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    margin-top: 2rem;
+}
+
+.potvrdi-narudzbu{
+    opacity: 0;
+    transition: opacity 200ms ease-in-out forwards;
+}
+
+.informacije-termin-spremno{
+    opacity: 1;
+}
+
+
+/* Profil */
+.profil-podaci-container{
+    width: 60vw;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: flex-start;
+    justify-items: center;
+    gap: 2rem;
+}
+
+.profil-prikaz-termina h2 span{
+    font-size: 1rem;
+}
+
+.btns-termini-mjenjanje{
+    margin-bottom: 1rem;
+}
+.btn-termin-mjenjanje{
+    cursor: pointer;
+}
+
+
+.profil-prikaz-termina-container{
+    width: 40ch;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    overflow-x: hidden;
+    /* scrollbar-height: 0px; */
+}
+
+.aktivne-narudzbe-container{
+    width: 40ch;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    overflow-x: scroll;
+    scroll-snap-type: x mandatory;
+
+}
+.zakazana-narudzba-div{
+    min-width: 40ch;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+}
+
+.odobravanje-narudzbe{
+    transition: all 200ms ease-in;
+    min-width: 100%;
+    /* transform: translateX(-100%); */
+}
+
+.odabri-termin{
+    margin-right: 1rem;
+}
+
+/* Prilagodi */
+.main-prilagodi{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.prilagodbne-conatiner{
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+    /* width: 100%; */
+    margin-top: 1rem;
+    margin-inline: 2rem;
+}
+
+.neradno-onemoguceno{
+    pointer-events: none;
+    opacity: .2;
+}
+
+.nova-usluga{
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    flex-direction: column;
+}
+
+/* Izradi profil */
+.izradi-novi-profil{
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 2rem;
+}
+
+@media only screen and (max-width: 1300px){
+    .dobrodoslica{
+        text-align: right;
+    }
+
+    .kalendar::after{
+        content: '';
+        width: 102%;
+        height: 3em;
+        border-radius: 10%;
+        position: absolute;
+        z-index: -5;
+        bottom: -3em;
+        left: -1%;
+        box-shadow: 0 -1em 1em -1em rgba(0, 0, 0, 0.6), 0 0 4em -1em rgba(0, 0, 0, 0.2);
+    }
+    
+    .tjedan-raspored{
+        height: 95vh;
+        width: 95vw;
+    }
+    
+    .dani-odabrani-tjedan-container{
+        gap: 1rem;
+        overflow-x: scroll;
+    }
+    .dani-odabrani-tjedan{
+        min-width: 745px;
+    }
+    
+    .forma-narudzba-container{
+        min-width: 180px;
+    }
+}
+
+@media only screen and (max-width: 1000px){
+    .profil-podaci-container{
+        grid-template-columns: 1fr;
+    } 
+     .profil-podaci-korisnik{
+        width: 40ch;
+    }
+
+    .kalendar-container{
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+    }
+    .kalendar{
+        --kalendat-width: 90vw;
+        max-width: var(--kalendat-width);
+    }
+}
+@media only screen and (max-width: 900px){
+    /* .sendvic-navigacija {
+        width: 10%;
+      } */
+
+      #sendvic {
+        width: 30px;
+        height: 20px;
+        position: relative;
+        z-index: 50;
+        /* margin: 20px auto; */
+        -webkit-transform: rotate(0deg);
+        -moz-transform: rotate(0deg);
+        -o-transform: rotate(0deg);
+        transform: rotate(0deg);
+        -webkit-transition: 0.5s ease-in-out;
+        -moz-transition: 0.5s ease-in-out;
+        -o-transition: 0.5s ease-in-out;
+        transition: 0.5s ease-in-out;
+        cursor: pointer;
+      }
+      #sendvic span {
+        display: block;
+        position: absolute;
+        height: 3px;
+        width: 100%;
+        background: black;
+        border-radius: 9px;
+        opacity: 1;
+        left: 0;
+        -webkit-transform: rotate(0deg);
+        -moz-transform: rotate(0deg);
+        -o-transform: rotate(0deg);
+        transform: rotate(0deg);
+        -webkit-transition: 0.25s ease-in-out;
+        -moz-transition: 0.25s ease-in-out;
+        -o-transition: 0.25s ease-in-out;
+        transition: 0.25s ease-in-out;
+      }
+      
+      #sendvic span:nth-child(1) {
+        top: 0px;
+      }
+      
+      #sendvic span:nth-child(2),
+      #sendvic span:nth-child(3) {
+        top: 10px;
+      }
+      
+      #sendvic span:nth-child(4) {
+        top: 20px;
+      }
+      
+      #sendvic.open {
+        position: relative;
+        z-index: 51;
+        /* position: fixed; */
+        /* bottom: 5px; */
+        /* right: 50px; */
+      }
+      
+      #sendvic.open span:nth-child(1) {
+        top: 18px;
+        width: 0%;
+        left: 50%;
+      }
+      
+      #sendvic.open span:nth-child(2) {
+        -webkit-transform: rotate(45deg);
+        -moz-transform: rotate(45deg);
+        -o-transform: rotate(45deg);
+        transform: rotate(45deg);
+      }
+      
+      #sendvic.open span:nth-child(3) {
+        -webkit-transform: rotate(-45deg);
+        -moz-transform: rotate(-45deg);
+        -o-transform: rotate(-45deg);
+        transform: rotate(-45deg);
+      }
+      
+      #sendvic.open span:nth-child(4) {
+        top: 18px;
+        width: 0%;
+        left: 50%;
+      }
+
+    .navigacija-linkovi-container{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .navigacija-linkovi-sakri{
+        opacity: 0;
+        position: fixed;
+        gap: 0;
+        z-index: 50;
+        left: 100%;
+        top: 225px;
+        transform: translate(-50%, -50%);
+        background-color: hsl(0, 0%, 90%);
+        border-bottom-left-radius: 1rem;
+        border-top-left-radius: 1rem;
+        width: 50vw;
+        height: 60vh;
+        font-size: 2rem;
+        pointer-events: none;
+    }
+    .zvono-obavijesti-navigacija{
+        font-size: 2rem;
+    }
+
+    .nav-dodaj-navigaciju{
+        animation: ulazNavigacije 250ms ease  forwards;
+    }
+    @keyframes ulazNavigacije {
+        to{
+            left: 75%;
+            opacity: 1;
+            pointer-events: all;
+        }
+    }
+    
+    .navigacija-linkovi{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+    }
+
+    .navigacija-obavijesti{
+        width: 30ch;
+        height: 90vh;
+        font-size: 1rem;
+        left: -150px;
+        transform: translateX(-50%);
+    }
+    .navigacija-obavijesti > *{
+        padding: .25rem .50rem;
+        /* border-block: 1px solid grey; */
+        max-width: 23ch;
+    }
+    @keyframes spusti-obavijesti {
+        to{
+            top: -250px;
+            opacity: 1;
+            pointer-events: all;
+        }
+    }
+
+    .informacije-zakazana-narudzba-container{
+        max-height: 100vh;
+    }
+    .informacije-zakazana-narudzba{
+        padding-inline: 2rem;
+    }
+
+    .izradi-novi-profil{
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+@media only screen and (max-width: 725px){
+    .informacije-zakazana-narudzba-container{
+        width: 80vw;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+    }
+
+    .prilagodbne-conatiner{
+        flex-direction: column;
+    }
+
+    .kalendar{
+        --kalendat-width: 100vw;
+        max-width: var(--kalendat-width);
+    }
+}

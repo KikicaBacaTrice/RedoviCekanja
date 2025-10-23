@@ -1,0 +1,5 @@
+kad "korisnik" želi zakazati narudzbu, malo vizualno poboljsati
+
+kada "korisnik" želi zakati termin, a odabere bilo kojed posluzitelja, i ako ana ima termin u 11.45, a on uzme uslugu od 45 min s pocetnom u 11.30 do 12.15 moze dobiti posluzielja anu makar ona ima termin izmedu
+
+favicon
